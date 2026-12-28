@@ -52,7 +52,8 @@ merges, cherry-picks, and squashes.
    git commit -m "Short imperative subject"
    ```
 
-6. Verify the result:
+6. Verify the result. The scripts live in this skill's folder, not in the
+   project; if `human-commit-check` is on PATH (after `install.sh`), use that:
 
    ```sh
    scripts/check-human-commit.sh

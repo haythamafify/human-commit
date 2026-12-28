@@ -11,7 +11,15 @@ hook, so the rules hold even when the commit is made outside the agent.
 
 ## Install
 
-Global (all projects):
+All AI tools found on this machine (Claude Code, OpenCode, Codex, Copilot,
+Gemini, Cursor, …), plus a `human-commit-check` command:
+
+```sh
+git clone https://github.com/haythamafify/human-commit.git ~/human-commit
+~/human-commit/install.sh            # --dry-run previews, --remove undoes it
+```
+
+OpenCode only, global (all projects):
 
 ```sh
 mkdir -p ~/.config/opencode/skills
@@ -36,6 +44,7 @@ before pushing.
 
 ```text
 human-commit/
+├── install.sh                     # link the skill into every AI tool
 ├── SKILL.md                       # the agent-facing rules and workflow
 ├── references/
 │   └── commit-style.md            # human commit-message style guide
@@ -58,6 +67,7 @@ scripts/check-human-commit.sh [options] [<rev-or-range>]
 | `<rev>` | checks one commit |
 | `origin/main..HEAD` | checks every commit in the range |
 | `--msg-file <file>` | checks a raw message file (hook mode) |
+| `--check-identity` | with `--msg-file`, also checks the pending author/committer |
 | `--quiet` | exit code only, no output |
 | `--version`, `-h` | version / help |
 
@@ -84,7 +94,8 @@ scripts/install-hook.sh             # install into this repo's hooks
 scripts/install-hook.sh --remove    # uninstall (restores any saved hook)
 ```
 
-The hook calls the checker in `--msg-file` mode, so every commit in that
+The hook checks the message plus the author and committer, works in git
+worktrees, and still runs any `commit-msg` hook that was there before, so every commit in that
 repository is validated at commit time, regardless of who commits.
 
 ## Rules the skill enforces
